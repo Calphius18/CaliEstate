@@ -1,0 +1,78 @@
+import icons from '@/constants/icons'
+import { Tabs } from 'expo-router'
+import React from 'react'
+import { Image, Text, View } from 'react-native'
+
+const TabIcon = ({
+  focused,
+  icon,
+  title,
+}: {
+  focused: boolean
+  icon: any
+  title: string
+}) => {
+  return (
+    <View className="flex-1 mt-1 flex flex-col items-center">
+      <Image
+        source={icon}
+        tintColor={focused ? '#0061FF' : '#666876'}
+        className="size-6"
+        resizeMode="contain"
+      />
+      <Text className={`text-xs w-full text-center mt-1 ${focused ? 'text-primary-300 font-rubik-medium' : 'text-black-200 font-rubik'}`}>
+        {title}
+      </Text>
+    </View>
+  )
+}
+
+const TabsLayout = () => {
+  return (
+    <Tabs
+      screenOptions={{
+        tabBarShowLabel: false,
+        tabBarStyle: {
+          backgroundColor: 'white',
+          position: 'absolute',
+          borderTopColor: '#0061FF1A',
+          borderTopWidth: 1,
+          minHeight: 70,
+        },
+      }}
+    >
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Home',
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon={icons.home} title="Home" focused={focused} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon={icons.people} title="Profile" focused={focused} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="explore"
+        options={{
+          title: 'Explore',
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <TabIcon icon={icons.area} title="Explore" focused={focused} />
+          ),
+        }}
+      />
+    </Tabs>
+  )
+}
+
+export default TabsLayout
